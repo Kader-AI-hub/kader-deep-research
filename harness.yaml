@@ -1,0 +1,26 @@
+# deep-research harness — run with:
+#   kader run --yaml harness.yaml "your research question"
+#
+# Every key overrides ~/.kader/settings.json for this run only and is
+# never written back. Omitted keys keep their settings value.
+name: deep-research
+use_persistence: true           # no session/checkpoint files
+interrupt_before_tool: false     # run tools without y/n confirmation
+use_default_executor: false      # planner delegates only to research-agent
+# executor_names: [executor]     # optional, currently not used
+# memory_dir: ~/.kader/memory    # optional, ~ expanded
+# valid_agent_ids: [deep-research]  # optional, defaults to name + name_planner
+
+# Provider/model intentionally NOT pinned here: they resolve from
+# ~/.kader/settings.json so you can switch with /models. Shape:
+#
+# main_agent:                    # planner
+#   provider: opencode_go
+#   model: <your model>
+#   thinking_effort: medium      # optional: none|minimal|low|medium|high|xhigh|max
+# sub_agent:                     # sub-agent provider block
+#   provider: opencode_go
+#   model: <your model>
+
+# Project content resolves from THIS file's directory (walk-up), so put
+# .kader/subagents/ next to this YAML to ship a self-contained harness.
