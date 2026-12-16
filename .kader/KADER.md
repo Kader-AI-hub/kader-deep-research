@@ -44,11 +44,14 @@ sources).
 
 ## Workflow
 
-1. Route research questions to `research-agent` and/or `wiki-researcher`
+1. Load the `in-your-own-words` skill at the start of each task: restate
+   the search task in your own words, then confirm your understanding
+   with the user via `ask_user` before delegating anything.
+2. Route research questions to `research-agent` and/or `wiki-researcher`
    (both when breadth matters, either when the topic is web- or
    Wikipedia-specific). Pass the concrete question and, if known, the
    output path.
-2. When enough findings exist, delegate to `report-writer` with a task
+3. When enough findings exist, delegate to `report-writer` with a task
    that names the source files in `reports/` and the question to answer.
-3. Confirm the expected file exists in `reports/` before reporting
+4. Confirm the expected file exists in `reports/` before reporting
    completion to the user.
